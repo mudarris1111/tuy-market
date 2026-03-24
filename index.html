@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuyMarket.tj — Сайт барои хизматҳои тӯй</title>
+  <style>
+    :root{
+      --bg:#0f1220;
+      --bg2:#151a2e;
+      --card:#171c31;
+      --card2:#1d2440;
+      --text:#f5f7ff;
+      --muted:#aab2d5;
+      --brand:#ff4d8d;
+      --brand2:#ff8a5b;
+      --line:rgba(255,255,255,.08);
+      --good:#2dd4bf;
+      --warn:#fbbf24;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:
+      radial-gradient(circle at top left, rgba(255,77,141,.18), transparent 30%),
+      radial-gradient(circle at top right, rgba(255,138,91,.15), transparent 30%),
+      linear-gradient(180deg,var(--bg),#0b0e18 100%);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:20px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px 18px;border:1px solid var(--line);background:rgba(15,18,32,.72);
+      backdrop-filter:blur(16px);border-radius:20px;box-shadow:var(--shadow);position:sticky;top:14px;z-index:20
+    }
+    .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .logo-badge{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 10px 20px rgba(255,77,141,.28)
+    }
+    .logo small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+    .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .nav a,.chip,.btn,.btn-outline{
+      border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);
+      padding:10px 14px;border-radius:999px;font-size:14px;cursor:pointer;transition:.2s ease
+    }
+    .nav a:hover,.chip:hover,.btn:hover,.btn-outline:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.16)}
+    .btn{background:linear-gradient(135deg,var(--brand),var(--brand2));border:none;font-weight:700;box-shadow:0 12px 24px rgba(255,77,141,.25)}
+    .btn-outline{background:transparent}
+
+    .hero{
+      display:grid;grid-template-columns:1.3fr .9fr;gap:20px;margin-top:22px
+    }
+    .hero-card,.panel,.service-card,.form-card,.stats-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .hero-card{padding:34px;overflow:hidden;position:relative}
+    .hero-card:before{
+      content:"";position:absolute;inset:auto -80px -100px auto;width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,77,141,.22), transparent 70%);pointer-events:none
+    }
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);font-size:13px}
+    h1{margin:18px 0 12px;font-size:clamp(34px,4vw,58px);line-height:1.02}
+    .grad{background:linear-gradient(135deg,#fff,#ffb3ca 35%,#ffd0a9 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:16px;line-height:1.7;max-width:64ch}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+    .mini div{padding:14px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .mini b{display:block;font-size:18px;margin-bottom:4px}
+    .mini span{color:var(--muted);font-size:13px}
+
+    .hero-side{display:grid;gap:18px}
+    .panel{padding:18px}
+    .panel h3,.section-title{margin:0 0 12px}
+    .section-title{font-size:24px}
+    .auth-grid{display:grid;gap:12px}
+    input,select,textarea{
+      width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+      color:var(--text);outline:none
+    }
+    input::placeholder,textarea::placeholder{color:#8790b8}
+    textarea{min-height:92px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    .content{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:20px}
+    .section{padding:22px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .section-head p{margin:0;color:var(--muted)}
+
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .chip.active{background:linear-gradient(135deg,rgba(255,77,141,.24),rgba(255,138,91,.2));border-color:rgba(255,255,255,.14)}
+
+    .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .service-card{padding:16px;display:flex;flex-direction:column;gap:12px}
+    .service-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+    .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(255,77,141,.18),rgba(255,138,91,.16));border:1px solid var(--line)}
+    .service-card h4{margin:0 0 4px;font-size:18px}
+    .meta{color:var(--muted);font-size:13px;line-height:1.5}
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+    .vip{border-color:rgba(251,191,36,.35);box-shadow:0 0 0 1px rgba(251,191,36,.08) inset}
+    .vip .tag.vip-tag{background:rgba(251,191,36,.12);color:#ffe08a;border-color:rgba(251,191,36,.22)}
+    .service-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+    .service-actions a,.service-actions button{
+      flex:1;min-width:150px;text-align:center;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);color:var(--text);cursor:pointer
+    }
+    .service-actions .primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border:none;font-weight:700}
+
+    .sidebar{display:grid;gap:20px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .stats-card{padding:18px}
+    .stats-card b{display:block;font-size:26px}
+    .stats-card span{color:var(--muted);font-size:13px}
+
+    .booking-list,.admin-list{display:grid;gap:10px}
+    .booking-item,.admin-item{padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .booking-item small,.admin-item small{color:var(--muted)}
+    .booking-item .line,.admin-item .line{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+    .chat-box{height:260px;overflow:auto;padding:14px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+    .msg{padding:10px 12px;border-radius:14px;max-width:86%;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+    .msg.me{margin-left:auto;background:rgba(255,77,141,.12);border-color:rgba(255,77,141,.2)}
+    .msg small{display:block;color:var(--muted);margin-bottom:4px}
+
+    .footer{padding:18px 6px 32px;color:var(--muted);text-align:center;font-size:13px}
+    .hidden{display:none !important}
+    .split{display:flex;gap:10px;flex-wrap:wrap}
+    .split > *{flex:1}
+    .admin-pin{display:grid;grid-template-columns:1fr auto;gap:10px}
+    .hint{color:var(--muted);font-size:13px;line-height:1.5}
+
+    @media (max-width: 980px){
+      .hero,.content{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+      .mini,.stats,.row{grid-template-columns:1fr}
+      .topbar{position:static}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="logo">
+        <div class="logo-badge">💍</div>
+        <div>
+          TuyMarket.tj
+          <small>Хизматҳои тӯй дар як ҷо</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#services">Хизматҳо</a>
+        <a href="#booking">Брон</a>
+        <a href="#chat">Чат</a>
+        <a href="#admin">Админ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="badge">✨ Премиум платформа барои тӯй</span>
+        <h1>Ёфтани беҳтарин хизматҳои тӯй <span class="grad">хеле осон</span>.</h1>
+        <p class="lead">
+          Ин сайт барои он сохта шудааст, ки мизоҷ зуд тамада, видеограф, ороишгар, ресторан ва дигар хизматҳоро ёбад.
+          Барои хизматрасонҳо бошад — ҷойи хуб барои реклама, VIP ва қабул кардани заказ.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#services">Дидани хизматҳо</a>
+          <a class="btn-outline" href="#booking">Гузоштани брон</a>
+          <a class="btn-outline" href="#auth">Логин / Регистрация</a>
+        </div>
+        <div class="mini">
+          <div><b>24/7</b><span>қабули дархостҳо</span></div>
+          <div><b>VIP</b><span>ҷойи махсус барои хизматрасон</span></div>
+          <div><b>1-Click</b><span>Telegram / WhatsApp</span></div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div id="auth" class="panel">
+          <h3>Логин / Регистрация</h3>
+          <div class="auth-grid">
+            <input id="authName" placeholder="Ном ё логин" />
+            <input id="authPass" type="password" placeholder="Парол" />
+            <div class="split">
+              <button class="btn" onclick="registerUser()">Регистрация</button>
+              <button class="btn-outline" onclick="loginUser()">Ворид шудан</button>
+            </div>
+            <div class="hint" id="authHint">Ҳоло ворид нашудаед.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Ҳисоби сайт</h3>
+          <div class="stats">
+            <div class="stats-card"><b id="statServices">0</b><span>хизматрасон</span></div>
+            <div class="stats-card"><b id="statBookings">0</b><span>бронҳо</span></div>
+            <div class="stats-card"><b id="statVIP">0</b><span>VIP хизматҳо</span></div>
+            <div class="stats-card"><b>PRO</b><span>дизайн ва система</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <section class="section hero-card" id="services">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Хизматрасонҳо</h2>
+            <p>Филтр кунед ва ба мизоҷон пешниҳод кунед.</p>
+          </div>
+          <button class="btn-outline" onclick="seedDemo()">Демо маълумот</button>
+        </div>
+
+        <div class="filters" id="filters"></div>
+        <div class="services" id="servicesList"></div>
+
+        <div style="margin-top:18px" class="panel">
+          <h3>Илова кардани хизматрасон</h3>
+          <div class="row">
+            <input id="srvName" placeholder="Номи хизматрасон" />
+            <select id="srvCat">
+              <option value="Тамада">Тамада</option>
+              <option value="Фото/Видео">Фото/Видео</option>
+              <option value="Ресторан">Ресторан</option>
+              <option value="Ороишгар">Ороишгар</option>
+              <option value="Либос">Либос</option>
+              <option value="Мусиқӣ">Мусиқӣ</option>
+            </select>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <input id="srvPhone" placeholder="Телефон" />
+            <input id="srvCity" placeholder="Шаҳр / ноҳия" />
+          </div>
+          <textarea id="srvDesc" placeholder="Тавсифи кӯтоҳ"></textarea>
+          <div class="row" style="margin-top:12px">
+            <input id="srvPrice" placeholder="Нарх (масалан: 1500 сомонӣ)" />
+            <label style="display:flex;align-items:center;gap:10px;padding:0 6px;color:var(--muted)">
+              <input id="srvVip" type="checkbox" style="width:auto" /> VIP хизматрасон
+            </label>
+          </div>
+          <div style="margin-top:12px" class="split">
+            <button class="btn" onclick="addService()">Илова кардан</button>
+            <button class="btn-outline" onclick="clearServices()">Тоза кардани демо</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel" id="booking">
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="section-title" style="font-size:22px">Брон / заказ</h3>
+              <p>Мизоҷ маълумот мегузорад ва шумо қабул мекунед.</p>
+            </div>
+          </div>
+          <div class="auth-grid">
+            <input id="bookName" placeholder="Номи мизоҷ" />
+            <input id="bookPhone" placeholder="Телефон" />
+            <select id="bookService"></select>
+            <div class="row">
+              <input id="bookDate" type="date" />
+              <input id="bookGuests" type="number" placeholder="Шумораи меҳмон" />
+            </div>
+            <textarea id="bookNote" placeholder="Маълумоти иловагӣ"></textarea>
+            <button class="btn" onclick="addBooking()">Фиристодани брон</button>
+          </div>
+        </section>
+
+        <section class="panel" id="chat">
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="section-title" style="font-size:22px">Чат</h3>
+              <p>Намунаи чат байни мизоҷ ва хизматрасон.</p>
+            </div>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div style="height:10px"></div>
+          <input id="chatMsg" placeholder="Навиштани паём" />
+          <div class="split" style="margin-top:10px">
+            <button class="btn" onclick="sendMessage('client')">Мизоҷ</button>
+            <button class="btn-outline" onclick="sendMessage('service')">Хизматрасон</button>
+          </div>
+        </section>
+
+        <section class="panel" id="admin">
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h3 class="section-title" style="font-size:22px">Админ панел</h3>
+              <p>Танҳо барои идоракунӣ.</p>
+            </div>
+          </div>
+          <div class="admin-pin">
+            <input id="adminPin" placeholder="PIN админ (1234)" />
+            <button class="btn-outline" onclick="openAdmin()">Кушодан</button>
+          </div>
+          <div id="adminPanel" class="hidden" style="margin-top:14px">
+            <div class="booking-list" id="bookingsList"></div>
+            <div style="height:12px"></div>
+            <div class="admin-list" id="adminList"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel" style="margin-top:20px">
+      <div class="section-head" style="margin-bottom:10px">
+        <div>
+          <h3 class="section-title" style="font-size:22px">Кнопкаҳои Telegram / WhatsApp</h3>
+          <p>Барои ҳар хизматрасон алоҳида link ҳозир аст.</p>
+        </div>
+      </div>
+      <p class="hint">
+        Барои коркарди воқеӣ танҳо рақами телефонро дар маълумоти хизматрасон гузоред ва link-ҳоро ба Telegram / WhatsApp мувофиқ созед.
+      </p>
+    </section>
+
+    <div class="footer">TuyMarket.tj — версияи премиум барои старт. Демо data дар localStorage нигоҳ дошта мешавад.</div>
+  </div>
+
+  <script>
+    const LS_USERS = 'tm_users';
+    const LS_CURRENT = 'tm_current';
+    const LS_SERVICES = 'tm_services';
+    const LS_BOOKINGS = 'tm_bookings';
+    const LS_CHAT = 'tm_chat';
+
+    const state = {
+      user: localStorage.getItem(LS_CURRENT) || '',
+      services: loadJSON(LS_SERVICES, []),
+      bookings: loadJSON(LS_BOOKINGS, []),
+      chat: loadJSON(LS_CHAT, [])
+    };
+
+    const categories = ['Ҳама', 'Тамада', 'Фото/Видео', 'Ресторан', 'Ороишгар', 'Либос', 'Мусиқӣ'];
+
+    function loadJSON(key, fallback){
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch { return fallback; }
+    }
+    function saveJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+    function uid(){ return Math.random().toString(36).slice(2, 9); }
+
+    function seedDemo(){
+      state.services = [
+        {id:uid(), name:'Саид Тамада', cat:'Тамада', phone:'+992900000001', city:'Душанбе', desc:'Тамада бо таҷрибаи калон, барномаи шавқовар, мусиқӣ ва муоширати хуб.', price:'Аз 2500 сомонӣ', vip:true},
+        {id:uid(), name:'Studio Royal', cat:'Фото/Видео', phone:'+992900000002', city:'Хуҷанд', desc:'Суратгир ва видеограф барои тӯй, монтажи зебо, клип ва reels.', price:'Аз 1800 сомонӣ', vip:false},
+        {id:uid(), name:'Grand Hall', cat:'Ресторан', phone:'+992900000003', city:'Душанбе', desc:'Зали калон барои тӯй, менюи миллӣ, ҷойи VIP ва хизматрасонии олӣ.', price:'Аз 120 сомонӣ/нафар', vip:true},
+        {id:uid(), name:'Niso Makeup', cat:'Ороишгар', phone:'+992900000004', city:'Бохтар', desc:'Ороиши арӯс, мӯй, стиль ва хизмат ба хона.', price:'Аз 700 сомонӣ', vip:false}
+      ];
+      state.bookings = [];
+      state.chat = [
+        {role:'client', name:'Меҳмон', text:'Салом, барои 20 май тамада ҳаст?', time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})},
+        {role:'service', name:'Тамада', text:'Салом, ҳа ҳаст. Маълумоти бештарро фиристед.', time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}
+      ];
+      persist();
+      renderAll();
+    }
+
+    function clearServices(){
+      state.services = [];
+      persist();
+      renderAll();
+    }
+
+    function persist(){
+      saveJSON(LS_SERVICES, state.services);
+      saveJSON(LS_BOOKINGS, state.bookings);
+      saveJSON(LS_CHAT, state.chat);
+      localStorage.setItem(LS_CURRENT, state.user || '');
+      updateStats();
+    }
+
+    function registerUser(){
+      const name = document.getElementById('authName').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      if(!name || !pass) return alert('Ном ва паролро нависед');
+      const users = loadJSON(LS_USERS, []);
+      if(users.some(u => u.name.toLowerCase() === name.toLowerCase())) return alert('Ин логин аллакай ҳаст');
+      users.push({name, pass});
+      saveJSON(LS_USERS, users);
+      alert('Регистрация анҷом шуд');
+    }
+
+    function loginUser(){
+      const name = document.getElementById('authName').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      const users = loadJSON(LS_USERS, []);
+      const ok = users.find(u => u.name === name && u.pass === pass);
+      if(!ok) return alert('Логин ё парол нодуруст аст');
+      state.user = name;
+      persist();
+      document.getElementById('authHint').textContent = `Шумо ворид шудед: ${name}`;
+      alert('Хуш омадед!');
+    }
+
+    function addService(){
+      const name = document.getElementById('srvName').value.trim();
+      const cat = document.getElementById('srvCat').value;
+      const phone = document.getElementById('srvPhone').value.trim();
+      const city = document.getElementById('srvCity').value.trim();
+      const desc = document.getElementById('srvDesc').value.trim();
+      const price = document.getElementById('srvPrice').value.trim();
+      const vip = document.getElementById('srvVip').checked;
+      if(!name || !phone || !city || !desc || !price) return alert('Ҳамаи майдонҳоро пур кунед');
+      state.services.unshift({id:uid(), name, cat, phone, city, desc, price, vip});
+      persist();
+      renderAll();
+      alert('Хизматрасон илова шуд');
+      ['srvName','srvPhone','srvCity','srvDesc','srvPrice'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('srvVip').checked = false;
+    }
+
+    function addBooking(){
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const service = document.getElementById('bookService').value;
+      const date = document.getElementById('bookDate').value;
+      const guests = document.getElementById('bookGuests').value.trim();
+      const note = document.getElementById('bookNote').value.trim();
+      if(!name || !phone || !service || !date) return alert('Маълумоти бронро пур кунед');
+      state.bookings.unshift({id:uid(), name, phone, service, date, guests, note, status:'new'});
+      persist();
+      renderAll();
+      alert('Брон қабул шуд');
+      ['bookName','bookPhone','bookDate','bookGuests','bookNote'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function sendMessage(role){
+      const text = document.getElementById('chatMsg').value.trim();
+      if(!text) return;
+      const who = role === 'client' ? 'Мизоҷ' : 'Хизматрасон';
+      state.chat.push({role, name: who, text, time:new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})});
+      persist();
+      renderChat();
+      document.getElementById('chatMsg').value = '';
+    }
+
+    function openTelegram(phone, serviceName){
+      const text = encodeURIComponent(`Салом, ман дар бораи хизматрасонии ${serviceName} пурсидан мехоҳам.`);
+      const p = phone.replace(/[^\d+]/g, '');
+      return `https://t.me/share/url?url=&text=${text}%20${encodeURIComponent(p)}`;
+    }
+
+    function openWhatsApp(phone, serviceName){
+      const p = phone.replace(/\D/g,'');
+      const text = encodeURIComponent(`Салом, ман дар бораи хизматрасонии ${serviceName} пурсидан мехоҳам.`);
+      return `https://wa.me/${p}?text=${text}`;
+    }
+
+    function renderFilters(){
+      const box = document.getElementById('filters');
+      box.innerHTML = categories.map((c, i) => `<button class="chip ${i===0?'active':''}" data-cat="${c}" onclick="setFilter('${c}', this)">${c}</button>`).join('');
+    }
+
+    let currentFilter = 'Ҳама';
+    function setFilter(cat, btn){
+      currentFilter = cat;
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      renderServices();
+    }
+
+    function renderServices(){
+      const list = document.getElementById('servicesList');
+      const data = currentFilter === 'Ҳама' ? state.services : state.services.filter(s => s.cat === currentFilter);
+      list.innerHTML = data.length ? data.map(s => `
+        <article class="service-card ${s.vip ? 'vip' : ''}">
+          <div class="service-top">
+            <div style="display:flex;gap:12px;align-items:start">
+              <div class="avatar">${s.vip ? '⭐' : '💎'}</div>
+              <div>
+                <h4>${escapeHTML(s.name)}</h4>
+                <div class="meta">${escapeHTML(s.cat)} • ${escapeHTML(s.city)}</div>
+                <div class="meta">${escapeHTML(s.desc)}</div>
+              </div>
+            </div>
+            <div class="meta" style="text-align:right">
+              <div><b style="color:#fff">${escapeHTML(s.price)}</b></div>
+              ${s.vip ? '<span class="tag vip-tag">VIP</span>' : ''}
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">📞 ${escapeHTML(s.phone)}</span>
+            <span class="tag">📍 ${escapeHTML(s.city)}</span>
+            <span class="tag">${escapeHTML(s.cat)}</span>
+          </div>
+          <div class="service-actions">
+            <a class="primary" href="tel:${encodeURI(s.phone)}">Занг</a>
+            <a href="${openWhatsApp(s.phone, s.name)}" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href="${openTelegram(s.phone, s.name)}" target="_blank" rel="noreferrer">Telegram</a>
+          </div>
+        </article>
+      `).join('') : `<div class="panel">Ҳоло хизматрасон нест. Аз форма поён илова кунед ё демо маълумотро фаъол кунед.</div>`;
+
+      const bookService = document.getElementById('bookService');
+      bookService.innerHTML = `<option value="">Интихоб кунед</option>` + state.services.map(s => `<option value="${escapeAttr(s.name)}">${escapeHTML(s.name)} — ${escapeHTML(s.cat)}</option>`).join('');
+    }
+
+    function renderBookings(){
+      const list = document.getElementById('bookingsList');
+      if(!state.bookings.length){
+        list.innerHTML = '<div class="booking-item">Ҳоло брон нест.</div>';
+        return;
+      }
+      list.innerHTML = state.bookings.map(b => `
+        <div class="booking-item">
+          <div class="line"><b>${escapeHTML(b.name)}</b><small>${escapeHTML(b.date)}</small></div>
+          <small>Хизмат: ${escapeHTML(b.service)} • Меҳмон: ${escapeHTML(String(b.guests || '-'))}</small><br>
+          <small>Телефон: ${escapeHTML(b.phone)}</small>
+          <div style="margin-top:8px" class="split">
+            <button class="btn-outline" onclick="markDone('${b.id}')">Анҷом шуд</button>
+            <button class="btn-outline" onclick="deleteBooking('${b.id}')">Нест кардан</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminServices(){
+      const list = document.getElementById('adminList');
+      if(!state.services.length){
+        list.innerHTML = '<div class="admin-item">Хизматрасон нест.</div>';
+        return;
+      }
+      list.innerHTML = state.services.map(s => `
+        <div class="admin-item">
+          <div class="line"><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.cat)}${s.vip ? ' • VIP' : ''}</small></div>
+          <small>${escapeHTML(s.city)} • ${escapeHTML(s.phone)}</small>
+          <div class="split" style="margin-top:8px">
+            <button class="btn-outline" onclick="toggleVip('${s.id}')">${s.vip ? 'VIP хомӯш' : 'VIP фаъол'}</button>
+            <button class="btn-outline" onclick="deleteService('${s.id}')">Нест кардан</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function markDone(id){
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      persist();
+      renderBookings();
+    }
+    function deleteBooking(id){
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      persist();
+      renderBookings();
+    }
+    function deleteService(id){
+      state.services = state.services.filter(s => s.id !== id);
+      persist();
+      renderAll();
+    }
+    function toggleVip(id){
+      const s = state.services.find(x => x.id === id);
+      if(s) s.vip = !s.vip;
+      persist();
+      renderAll();
+    }
+
+    function openAdmin(){
+      const pin = document.getElementById('adminPin').value.trim();
+      const panel = document.getElementById('adminPanel');
+      if(pin !== '1234') return alert('PIN нодуруст аст');
+      panel.classList.remove('hidden');
+      renderBookings();
+      renderAdminServices();
+    }
+
+    function renderChat(){
+      const box = document.getElementById('chatBox');
+      if(!state.chat.length){
+        box.innerHTML = '<div class="msg">Ҳоло паём нест.</div>';
+        return;
+      }
+      box.innerHTML = state.chat.map(m => `
+        <div class="msg ${m.role === 'client' ? 'me' : ''}">
+          <small>${escapeHTML(m.name)} • ${escapeHTML(m.time)}</small>
+          ${escapeHTML(m.text)}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function updateStats(){
+      document.getElementById('statServices').textContent = state.services.length;
+      document.getElementById('statBookings').textContent = state.bookings.length;
+      document.getElementById('statVIP').textContent = state.services.filter(s => s.vip).length;
+    }
+
+    function renderAll(){
+      renderFilters();
+      renderServices();
+      renderChat();
+      renderBookings();
+      renderAdminServices();
+      updateStats();
+      document.getElementById('authHint').textContent = state.user ? `Шумо ворид шудед: ${state.user}` : 'Ҳоло ворид нашудаед.';
+    }
+
+    function escapeHTML(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#39;");
+    }
+    function escapeAttr(str){ return escapeHTML(str).replaceAll('`','&#96;'); }
+
+    renderAll();
+    if(!state.services.length) seedDemo();
+  </script>
+</body>
+</html>
